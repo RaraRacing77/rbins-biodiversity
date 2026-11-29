@@ -50,7 +50,7 @@ Status: Complete
 - Extract synonyms
 - Link to accepted taxa
 - Populate synonyms worksheet
-  - 05_build_synonym_master.R
+  - 05_build_synonym_master
 
 ------------------------------------------------------------------------
 
