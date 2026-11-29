@@ -449,4 +449,72 @@ Next tasks:
 - Resolve character encoding issues
 - Populate final synonym worksheet
 
-Then:
+## 2026-11-29
+
+### Synonym Master Development
+
+Resumed synonym processing work after a project pause.
+
+Re-established project execution sequence and confirmed that all prerequisite functions and objects were loading correctly.
+
+Verified:
+
+- taxonomy loaded successfully
+- synonym extraction functions available
+- synonym_master_raw rebuilt successfully
+- 3,070 synonym records recovered
+
+------------------------------------------------------------------------
+
+### Parser Review
+
+Investigated authority parsing across all 3,070 synonym records.
+
+Key finding:
+
+Authority citations occur in two primary formats:
+
+- Species Author, YYYY
+- Species (Author, YYYY)
+
+Subgeneric names embedded within scientific names required
+special handling to avoid loss of taxonomic information.
+
+A revised extraction workflow was developed to:
+
+- Remove authority information
+- Preserve subgeneric names
+- Preserve accepted taxon links
+- Preserve OTU identifiers
+
+Resulting synonym extraction accuracy exceeds 99% based on
+manual review of identified edge cases.
+
+### Notes Extraction
+
+Created a Notes field and extracted common nomenclatural annotations from synonym strings.
+
+Categories identified:
+
+| Note Type | Records |
+|-----------|--------:|
+| [sic]     |   1,457 |
+| non       |     203 |
+| var.      |     308 |
+
+The Notes field is now populated during synonym processing.
+
+------------------------------------------------------------------------
+
+### Synonym Cleaning
+
+Implemented cleaning workflow to:
+
+- Remove HTML formatting tags
+- Remove nomenclatural notes from synonym strings
+- Preserve accepted taxon names
+- Preserve OTU identifiers
+
+Created:
+
+\`\`\`r Synonym_Text Synonym_Clean

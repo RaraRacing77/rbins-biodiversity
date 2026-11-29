@@ -20,6 +20,7 @@
 # 2026-11-11
 # ==================================================
 
+
 # ==================================================
 # Clean text - remove HTML tags
 # ==================================================
@@ -42,20 +43,173 @@ synonym_master_raw$Synonym_Text <-
     clean_synonym_text
   )
 
+
+# ==================================================
+# Extract notes
+# ==================================================
+
+synonym_master_raw$Notes <- NA_character_
+
+synonym_master_raw$Notes[
+  grepl(
+    "\\[sic\\]",
+    synonym_master_raw$Synonym_Text
+  )
+] <- "[sic]"
+
+synonym_master_raw$Notes[
+  grepl(
+    "non ",
+    synonym_master_raw$Synonym_Text
+  )
+] <- "non"
+
+synonym_master_raw$Notes[
+  grepl(
+    "var\\.",
+    synonym_master_raw$Synonym_Text
+  )
+] <- "var."
+
+
+# ==================================================
+# Remove note text from synonym string
+# ==================================================
+
+remove_notes <- function(text) {
+  
+  text <- gsub(
+    "\\s*\\[sic\\]",
+    "",
+    text
+  )
+  
+  text <- gsub(
+    "\\s+non .*",
+    "",
+    text
+  )
+  
+  text <- gsub(
+    "\\s+var\\..*",
+    "",
+    text
+  )
+  
+  trimws(text)
+  
+}
+
+synonym_master_raw$Synonym_Clean <-
+  sapply(
+    synonym_master_raw$Synonym_Text,
+    remove_notes
+  )
+
+
+# ==================================================
+# Original synonym parser
+# ==================================================
+
+extract_synonym_name <- function(text) {
+  
+  text <- sub(
+    "\\s+[[:upper:]].*$",
+    "",
+    text
+  )
+  
+  trimws(text)
+  
+}
+
+synonym_master_raw$Synonym <-
+  sapply(
+    synonym_master_raw$Synonym_Clean,
+    extract_synonym_name
+  )
+
+
+# ==================================================
+# Remove trailing authority
+# ==================================================
+
+remove_trailing_authority <- function(text) {
+  
+  sub(
+    "\\s*\\([A-Za-z].*,\\s*[0-9]{4}\\)$",
+    "",
+    text
+  )
+  
+}
+
+synonym_master_raw$Synonym_Final <-
+  sapply(
+    synonym_master_raw$Synonym,
+    remove_trailing_authority
+  )
+
+# ==================================================
+# Extract synonym name
+#
+# Removes authority strings while preserving
+# subgenera.
+# ==================================================
+
+synonym_master_raw$Synonym_Best <- sub(
+  "\\s*\\([^)]*,\\s*[0-9]{4}\\)$",
+  "",
+  synonym_master_raw$Synonym_Clean
+)
+
+synonym_master_raw$Synonym_Best <- sub(
+  "\\s+[A-ZÀ-ÖØ-Ý][^,]*,\\s*[0-9]{4}$",
+  "",
+  synonym_master_raw$Synonym_Best
+)
+
+synonym_master_raw$Synonym_Best <-
+  trimws(
+    synonym_master_raw$Synonym_Best
+  )
+
+# ==================================================
+# Populate synonym master
+# ==================================================
+
+synonym_master <- data.frame(
+  Synonym = synonym_master_raw$Synonym_Best,
+  Accepted_Name = synonym_master_raw$Accepted_Name,
+  OTU_ID = synonym_master_raw$Accepted_OTU_ID,
+  Notes = synonym_master_raw$Notes,
+  stringsAsFactors = FALSE
+)
+
+write.csv(
+  synonym_master,
+  "data_processed/synonym_master.csv",
+  row.names = FALSE
+)
+
 # ==================================================
 # MILESTONE
 #
-# Raw synonym extraction completed.
+# synonym_master successfully generated.
 #
-# 3070 synonym records extracted from taxonomy.
+# Outputs:
+# - Synonym
+# - Accepted_Name
+# - OTU_ID
+# - Notes
 #
-# HTML formatting removed from synonym names.
+# Processing:
+# - HTML removed
+# - Notes extracted
+# - Authorities removed
+# - Subgenera preserved
 #
-# Next:
-# - Extract Notes
-# - Handle [sic]
-# - Handle "non"
-# - Handle varieties
-# - Resolve encoding issues
+# Status:
+# Ready for workbook export.
 #
 # ==================================================
