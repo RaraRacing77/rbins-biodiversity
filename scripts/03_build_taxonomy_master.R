@@ -394,6 +394,14 @@ parse_authority <- function(clean_name) {
 }
 
 # ==================================================
+# Build taxonomy master
+# ==================================================
+
+taxonomy_master <- taxonomy_master[0, ]
+
+build_taxonomy_master(taxonomy)
+
+# ==================================================
 # Export taxonomy_master
 # ==================================================
 
