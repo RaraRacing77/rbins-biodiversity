@@ -518,3 +518,376 @@ Implemented cleaning workflow to:
 Created:
 
 \`\`\`r Synonym_Text Synonym_Clean
+
+## 2026-12-06
+
+### Taxonomy Backbone Reconstruction
+
+Began development of a new taxonomy reconstruction workflow independent of the original depth-based rank assignment system.
+
+Created:
+
+03A_extract_taxonomy_backbone.R
+
+Purpose:
+
+Extract taxonomy structure from the Species File JSON export while preserving hierarchy information and postponing rank assignment.
+
+---
+
+### Architecture Change
+
+Previous workflow:
+
+JSON
+→ determine_rank()
+→ taxonomy_master
+
+New workflow:
+
+JSON
+→ taxonomy_backbone
+→ taxonomy classification
+→ taxonomy_master_v2
+
+This separates extraction from interpretation and allows rank logic to be validated independently.
+
+---
+
+### Taxonomy Backbone
+
+Successfully extracted:
+
+- 4,233 taxonomic records
+
+Fields currently retained:
+
+- OTU_ID
+- Parent_OTU_ID
+- Depth
+- Raw_Name
+- Clean_Name
+- Leaf_Node
+
+Additional investigation fields:
+
+- Italicised
+- Bracketed
+- Fossil
+- Working_Name
+- Scientific_Name
+- Scientific_Word_Count
+- Rank_Candidate
+
+---
+
+### Scientific Name Classification
+
+Developed rank classification based on taxonomic naming conventions rather than hierarchy depth.
+
+Current approach:
+
+Italicised taxa:
+
+- 1 word → Genus
+- 2 words → Species
+- 3 words → Subspecies
+
+Non-italicised taxa:
+
+- -idae → Family
+- -inae → Subfamily
+- -ini → Tribe
+- -ina → Subtribe
+
+Results:
+
+Family      1
+Subfamily   5
+Tribe      57
+Subtribe   31
+Genus     563
+Species  3442
+Subspecies 134
+
+All 4,233 records classified.
+
+---
+
+### Bracketed Taxa
+
+Validated bracketed names such as:
+
+[Purana] ubina
+
+These are now correctly classified using the scientific-name workflow and no longer require depth-based interpretation.
+
+---
+
+### Fossil Taxa
+
+Implemented separate fossil handling.
+
+Current fossil count:
+
+48 taxa
+
+Fossil marker (†) is preserved independently from rank assignment.
+
+Scientific names are now extracted after removal of the fossil marker.
+
+---
+
+### Source Data Issue
+
+#### Fidicinoides kirkaldyi
+
+Investigation suggests that Fidicinoides kirkaldyi has been incorrectly marked as a fossil in the source taxonomy.
+
+Evidence indicates that this is an extant species and that the fossil designation likely originates from a historical data-entry error.
+
+Decision:
+
+- Preserve the original source value during import.
+- Do not silently correct generated output.
+- Record the issue through a documented exceptions workflow.
+- Future correction should be implemented through a formal exception table and/or the taxonomic_issues sheet.
+
+This serves as the reference example for handling source-data anomalies.
+
+---
+
+### Next Steps
+
+- Validate the 31 candidate subtribes.
+- Build taxonomy_master_v2 from taxonomy_backbone.
+- Introduce Subtribe as a formal workbook field.
+- Design exception-handling workflow.
+- Compare taxonomy_master_v2 against the original taxonomy_master output.
+
+## 2026-12-06
+
+### Taxonomy Backbone Reconstruction
+
+Developed a new taxonomy reconstruction workflow independent
+of hierarchy depth.
+
+Created:
+
+03A_extract_taxonomy_backbone.R
+
+Purpose:
+
+Extract taxonomy structure while preserving source hierarchy
+and taxonomic naming information.
+
+---
+
+### Classification Engine
+
+Developed rank classification based on taxonomic naming
+conventions rather than hierarchy depth.
+
+Rules validated:
+
+Non-italicised taxa:
+
+- idae  → Family
+- inae  → Subfamily
+- ini   → Tribe
+- ina   → Subtribe
+
+Italicised taxa:
+
+- 1 word  → Genus
+- 2 words → Species
+- 3 words → Subspecies
+
+Results:
+
+Family       1
+Subfamily    5
+Tribe       57
+Subtribe    31
+Genus      530
+Species   3475
+Subspecies 134
+
+All 4233 taxa classified.
+
+---
+
+### Fossils
+
+48 fossil taxa identified.
+
+Implemented fossil-aware name cleaning and preserved taxonomic
+classification independently of fossil status.
+
+Status values:
+
+- Accepted
+- Fossil
+
+---
+
+### Bracketed Taxa
+
+Validated bracketed taxa such as:
+
+[Purana] ubina
+
+These now classify correctly as species-level records.
+
+---
+
+### Authority Parsing
+
+Migrated authority extraction from the original workflow.
+
+Resolved final known parsing issue affecting bracketed taxa:
+
+Example:
+
+[Cicada] acutipennis Walker, 1858
+
+Now correctly returns:
+
+Author = Walker
+Year = 1858
+
+without contaminating the Author field with the
+scientific name.
+
+---
+
+### Taxonomy Master V2
+
+Developed a rank-independent taxonomy reconstruction workflow.
+
+Created:
+
+03A_extract_taxonomy_backbone.R
+
+and
+
+03B_build_taxonomy_master_v2.R
+
+Key architectural change:
+
+Previous taxonomy master relied heavily on
+hierarchy depth.
+
+New workflow:
+
+taxonomy JSON
+→ taxonomy_backbone
+→ Scientific_Name
+→ Rank_Candidate
+→ taxonomy_master_v2
+
+Classification based on:
+
+- Scientific name structure
+- Taxonomic suffixes
+- Parent-child relationships
+
+rather than hierarchy depth.
+
+Results:
+
+Family       1
+Subfamily    5
+Tribe       57
+Subtribe    31
+Genus      530
+Species    3475
+Subspecies 134
+
+Total:
+
+4233 taxa
+
+Authority parsing updated to correctly handle
+bracketed taxa such as:
+
+[Cicada] acutipennis Walker, 1858
+
+which now correctly returns:
+
+Author = Walker
+
+Status:
+
+taxonomy_master_v2 considered functionally complete
+and ready for workbook integration.
+
+---
+
+### Source Data Issue
+
+Fidicinoides kirkaldyi appears to be incorrectly
+flagged as a fossil in the source taxonomy.
+
+Decision:
+
+- Preserve source value in generated datasets.
+- Record issue in future exception workflow.
+- Do not apply undocumented manual corrections.
+
+---
+
+### Status
+
+taxonomy_master_v2 considered functionally complete.
+
+Next steps:
+
+- Compare taxonomy_master_v2 with original taxonomy_master.
+- Add Accepted_Rank field to synonym_master.
+- Integrate datasets into workbook template.
+- Develop exception-handling workflow.
+
+Dropdowns to implement
+
+- Identification_Status
+- Issue_Type
+- Issue_Status (recommended)
+
+Controlled vocabularies identified for workbook
+implementation.
+
+Required dropdowns:
+
+Identification_Status
+
+- Confirmed
+- Provisional
+- Doubtful
+- Misidentified
+- Unidentified
+- Requires expert review
+
+Issue_Type
+
+- Identification
+- Synonymy
+- Fossil flag
+- Hierarchy
+- Authorship
+- Missing taxon
+- Collection placement
+- Source-data anomaly
+
+Recommended:
+
+Issue_Status
+
+- Open
+- Under Review
+- Resolved
+- Deferred
+
+Implementation deferred to
+06_export_workbook.R.
+

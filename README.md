@@ -16,22 +16,47 @@ Development of a reproducible workflow to:
 - generate data workbooks
 - support collection and biodiversity analyses
 
-## Current Status
+### Current Status
 
-### Taxonomy Backbone
+#### Taxonomy Backbone (Version 2)
 
-- 4,233 accepted taxa processed
-- Scientific name parsing completed
-- Authority extraction completed
+- 4,233 taxa processed
+- Taxonomy backbone extracted independently of rank assignment
+- Scientific name extraction completed
+- Author extraction completed
 - Parenthesised authority detection completed
-- Subfamily and tribe lineage tracking implemented
-- Fossil taxa identified and documented
+- Fossil taxa identified and retained
+- Bracketed taxa correctly classified
+- Subtribe rank introduced
+- Rank reconstruction implemented using:
+  - taxonomic name structure
+  - zoological suffix conventions
+  - parent-child relationships
+- taxonomy_master_v2 generated
 
-### Synonym Processing
+Current rank totals:
 
-- Initial investigation completed
-- 3,070 nomenclatural synonyms detected
-- Dedicated synonym workflow planned
+- Family: 1
+- Subfamily: 5
+- Tribe: 57
+- Subtribe: 31
+- Genus: 530
+- Species: 3,475
+- Subspecies: 134
+
+#### Synonym Processing
+
+- 3,070 synonym records extracted
+- HTML tag removal completed
+- Notes extraction completed
+- Synonym name reconstruction completed
+- synonym_master generated
+
+Notes categories identified:
+
+- [sic]
+- non
+- var.
 
 ## Project Folder Structure
 
@@ -45,15 +70,49 @@ Development of a reproducible workflow to:
 
 Current outputs include:
 
-- `taxonomy_master.csv`
-- Taxonomic hierarchy tables
-- Authority metadata
-- Validation reports
+- taxonomy_master_v2.csv
+- synonym_master.csv
+- taxonomy_backbone
+- taxonomic hierarchy validation tables
+- authority metadata
+- validation reports
 
 Future outputs:
 
-- `synonym_master.csv`
 - Darwin Core-compatible export tables
+
+### Workflow Architecture
+
+Current workflow:
+
+Current reproducible workflow:
+
+01_project_setup.R
+    ↓
+03A_extract_taxonomy_backbone.R
+    ↓
+03B_build_taxonomy_master_v2.R
+    ↓
+05_build_synonym_master.R
+    ↓
+06_export_workbook.R
+
+Supporting investigation scripts:
+
+02_explore_taxonomy.R
+04_explore_synonyms.R
+
+These scripts document the development process and
+validation steps but are not required to reproduce
+the final workbook outputs.
+
+Design principle:
+
+Extraction → Classification → Validation → Export
+
+This separation allows taxonomy reconstruction,
+rank determination and workbook generation to be
+tested independently.
 
 ## Tools
 

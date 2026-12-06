@@ -19,7 +19,15 @@
 # Date:
 # 2026-11-11
 # ==================================================
-
+# ==================================================
+# FUTURE ENHANCEMENTS
+#
+# - Add Accepted_Rank
+# - Add Accepted_Status
+# - Add validation against taxonomy_master
+# - Integrate workbook export
+#
+# ==================================================
 
 # ==================================================
 # Clean text - remove HTML tags
@@ -190,6 +198,10 @@ write.csv(
   synonym_master,
   "data_processed/synonym_master.csv",
   row.names = FALSE
+)
+
+cat(
+  "synonym_master.csv exported successfully.\n"
 )
 
 # ==================================================
