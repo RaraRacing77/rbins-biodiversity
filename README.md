@@ -58,6 +58,33 @@ Notes categories identified:
 - non
 - var.
 
+## Feedback and Collaboration
+ 
+This repository documents an ongoing project to improve the
+organisation and accessibility of the Cicadidae collection
+at the Royal Belgian Institute of Natural Sciences (RBINS).
+ 
+The workflows are developed from a data-management and
+biodiversity-informatics perspective. Taxonomic interpretations
+and collection-management decisions remain subject to
+review by the relevant specialists.
+ 
+The repository also documents the development process,
+including identified data-quality issues, methodological
+decisions, corrections, and unresolved questions.
+ 
+Feedback and suggestions are welcome, particularly regarding:
+ 
+- Taxonomic assumptions and nomenclature
+- Data quality and validation
+- Collection-management practices
+- Reproducibility and R workflows
+- Opportunities to improve the resulting datasets
+ 
+Researchers and other interested contributors are welcome
+to open a GitHub issue to report problems, ask questions,
+or suggest improvements.
+
 ## Project Folder Structure
 
 - `data_raw/`: Source data
@@ -127,5 +154,7 @@ with GBIF and other biodiversity data infrastructures.
 
 ## Related Projects
 
+## Related Projects
+
 - [Searching for Cullum's Bee](https://searchingforcullumanus.com/)
-- Cullumanus GitHub repository
+- [Cullumanus GitHub repository](https://github.com/RaraRacing77/cullumanus)
