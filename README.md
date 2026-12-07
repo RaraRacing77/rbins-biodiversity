@@ -1,8 +1,6 @@
 # RBINS Biodiversity
 
-Repository containing biodiversity data workflows, documentation,
-and analyses developed in support of volunteer work with the Royal
-Belgian Institute of Natural Sciences (RBINS).
+Repository containing biodiversity data workflows, documentation, and analyses developed in support of volunteer work with the Royal Belgian Institute of Natural Sciences (RBINS).
 
 ## Current Projects
 
@@ -103,10 +101,9 @@ Future outputs:
 
 ### Current Reproducible Workflow
 
-The following scripts are executed sequentially to generate
-the taxonomic reference data and collection workbook.
+The following scripts are executed sequentially to generate the taxonomic reference data and collection workbook.
 
-```text
+``` text
 01_project_setup.R
         ↓
 03A_extract_taxonomy_backbone.R
@@ -120,22 +117,18 @@ the taxonomic reference data and collection workbook.
 
 ### Supporting Investigation Scripts
 
-The following scripts document the exploratory analyses
-and validation work undertaken during development:
+The following scripts document the exploratory analyses and validation work undertaken during development:
 
 - `02_explore_taxonomy.R`
 - `04_explore_synonyms.R`
 
-These scripts are not required to reproduce the final
-workbook outputs.
+These scripts are not required to reproduce the final workbook outputs.
 
 ### Design Principle
 
 **Extraction → Classification → Validation → Export**
 
-This separation allows taxonomy reconstruction,
-rank determination, validation and workbook generation
-to be tested independently.
+This separation allows taxonomy reconstruction, rank determination, validation and workbook generation to be tested independently.
 
 ## Tools
 
@@ -144,9 +137,7 @@ to be tested independently.
 - Git & GitHub
 - TaxonWorks
 - tidyverse
-- biodiversity information standards: Taxonomic workflows are designed with
-Darwin Core interoperability in mind, enabling future export and integration
-with GBIF and other biodiversity data infrastructures.
+- biodiversity information standards: Taxonomic workflows are designed with Darwin Core interoperability in mind, enabling future export and integration with GBIF and other biodiversity data infrastructures.
 
 ## Related Projects
 
